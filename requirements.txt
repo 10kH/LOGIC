@@ -1,0 +1,12 @@
+# Packages imported by main.py / models.py / dataset.py.
+# The exact versions of the original training environment were not recorded.
+# Import of the training code was checked with transformers 4.51.1 (torch 2.7.1)
+# and transformers 5.20.1 (torch 2.13.0).
+torch
+transformers
+accelerate
+pandas
+numpy
+scikit-learn
+tqdm
+wandb  # main.py logs through Accelerator(log_with="wandb")
