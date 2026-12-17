@@ -1,8 +1,7 @@
 # LOGIC: LLM-Originated Guidance for Internal Cognitive Improvement of Small Language Models in Stance Detection
 
-**Status**: Accepted  
-**Type**: AI Application  
-**Journal**: PeerJ Computer Science (SCIE, Q1)    
+**Journal**: PeerJ Computer Science 10:e2585 (2024) · [DOI: 10.7717/peerj-cs.2585](https://doi.org/10.7717/peerj-cs.2585)  
+**Type**: AI Application
 
 ## Authors
 
@@ -34,7 +33,7 @@ Our stance detection model, **LOGIC**, is built on BART and fine-tuned with auxi
 
 ## Project Structure
 
-All essential files for our experiments are organized under a folder named `LOGIC`, which is structured as follows:
+All files used for the experiments are in the repository root:
 
 ### Data
 
@@ -70,19 +69,48 @@ All essential files for our experiments are organized under a folder named `LOGI
 
 ---
 
+## Setup
+
+```bash
+git clone https://github.com/10kH/LOGIC.git
+cd LOGIC
+pip install -r requirements.txt
+```
+
+Training logs metrics to [Weights & Biases](https://wandb.ai) through `Accelerator(log_with="wandb")`. Run `wandb login` first, or set `WANDB_MODE=offline` to keep the logs local.
+
 ## Reproducing the Experiments
 
-1. **Modify Parser Variables**  
-   - Refer to the parser variables in `main.py` and adjust them as needed for your experiments.
+1. **Check the arguments** in `main.py` (`parse_args`) and the variables at the top of `run.sh` (GPU, batch size, learning rate, seed, number of training samples).
+2. **Run** `bash run.sh` from the repository root. The default configuration trains LOGIC with the LLM target knowledge (`--with_new_topic`), short and long reasoning distillation, unlikelihood training and topic prediction.
+3. **Outputs**: logs are written to `logs/<run name>/`, and model checkpoints to `../save_dir/<run name>` (one level above the repository; change `OUTPUT_DIR` in `run.sh` to save elsewhere). Dev and test metrics are written to the log.
 
-2. **Adjust Shell Scripts**  
-   - Update the variable settings in `run.sh` according to your environment.
+The commented block at the end of `run.sh` contains the configurations for the Wikipedia-knowledge comparison and the multi-seed runs.
 
-3. **Execute Shell Scripts**  
-   - Run the shell script. The execution results will be automatically logged and saved in a newly created `logs` folder.
+### Not included in this release
+
+- `few_shot_examples.py`, used only by the few-shot LLM baseline (`VastLLMDataset`). Training and evaluating LOGIC do not need it.
+- The SemEval-2016 files referenced by `Sem16Dataset` (`data/target_knowledge_made_by_llm.pkl`, `data/wiki_dict(added_sem16t6).pkl`). The paper's experiments use VAST.
 
 ---
 
 ## Further Information
 
-For more details on theoretical background, methodology, and experimental settings, please refer to our paper. Additional clarifications or updates may be provided in the project repository as needed.
+For more details on theoretical background, methodology, and experimental settings, please refer to the paper.
+
+## Citation
+
+```bibtex
+@article{lee2024logic,
+  title     = {{LOGIC}: {LLM}-originated guidance for internal cognitive improvement of small language models in stance detection},
+  author    = {Lee, Woojin and Lee, Jaewook and Kim, Harksoo},
+  journal   = {PeerJ Computer Science},
+  volume    = {10},
+  pages     = {e2585},
+  year      = {2024},
+  month     = dec,
+  publisher = {PeerJ},
+  doi       = {10.7717/peerj-cs.2585},
+  url       = {https://doi.org/10.7717/peerj-cs.2585}
+}
+```
