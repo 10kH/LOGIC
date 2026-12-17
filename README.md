@@ -98,6 +98,12 @@ The commented block at the end of `run.sh` contains the configurations for the W
 
 For more details on theoretical background, methodology, and experimental settings, please refer to the paper.
 
+## License
+
+The code is released under the MIT License (see [`LICENSE`](LICENSE)). It was developed by Woojin Lee and Jaewook Lee (equal contribution) at the NLP Lab of Konkuk University.
+
+The VAST files under `data/` and `data/raw_data/` come from the [zero-shot-stance](https://github.com/emilyallaway/zero-shot-stance) repository, and `wiki_dict.pkl` follows the [wiki-enhanced-stance-detection](https://github.com/zihaohe123/wiki-enhanced-stance-detection) release; they remain subject to the terms of their original sources.
+
 ## Citation
 
 ```bibtex
