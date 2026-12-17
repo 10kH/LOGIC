@@ -2,7 +2,6 @@ import torch
 import random
 import pickle
 
-from few_shot_examples import *
 from torch.utils.data import Dataset, DataLoader
 
 
@@ -684,6 +683,9 @@ class VastLLMDataset(Dataset):
 
 
         def few_shot_template(topic, post):
+            # few_shot_examples.py is not part of this release; it is only needed for
+            # the LLM few-shot baseline (VastLLMDataset), not for training LOGIC.
+            from few_shot_examples import few_shots
             concated_few_shots = ""
             for idx, example in enumerate(few_shots):
                 concated_few_shots += f"\nExample {idx+1}:\nTopic: {example['Topic']}\nPost: {example['Post']}\nStance: {example['Stance']}\n"

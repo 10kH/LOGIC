@@ -17,7 +17,7 @@ for CUDA in 0
 do
     DIR_SUFFIX=ALL_${N_SAMPLE}_b_${BATCH_SIZE}_accumualate_step_${ACCUMULATE_STEP}_for_generation
     LOG_DIR=./logs/$DIR_SUFFIX
-    mkdir $LOG_DIR
+    mkdir -p "$LOG_DIR"
     for SEED in 0
     do
         OUTPUT_DIR=../save_dir/ALL_${N_SAMPLE}_SEED_${SEED}_LR_${LR}_for_generation
@@ -36,7 +36,7 @@ do
           --seed $SEED \
           --n_sample $N_SAMPLE \
           --lr $LR \
-          --epoch $EPOCHS > ${LOG_DIR}/ALL_${N_SAMPLE}_SEED_${SEED}_LR_${LR}_for_generation.log
+          --epoch $EPOCHS > ${LOG_DIR}/ALL_${N_SAMPLE}_SEED_${SEED}_LR_${LR}_for_generation.log 2>&1
     done
 done
 
@@ -47,7 +47,7 @@ for N_SAMPLE in 1500 3000 4500 6000 7500
 do
     DIR_SUFFIX=ALL_${N_SAMPLE}_b_${BATCH_SIZE}_accumualate_step_${ACCUMULATE_STEP}_REASOING_ALPHA_${REASONING_GENERATION_ALPHA}_wiki_without_shuffling
     LOG_DIR=./logs/$DIR_SUFFIX
-    mkdir $LOG_DIR
+    mkdir -p "$LOG_DIR"
     for SEED in 0 1 2 3 4
     do
         OUTPUT_DIR=../save_dir/ALL_${N_SAMPLE}_SEED_${SEED}_LR_${LR}_REASOING_ALPHA_${REASONING_GENERATION_ALPHA}_wiki_without_shuffling
@@ -66,7 +66,7 @@ do
           --seed $SEED \
           --n_sample $N_SAMPLE \
           --lr $LR \
-          --epoch $EPOCHS > ${LOG_DIR}/ALL_${N_SAMPLE}_SEED_${SEED}_LR_${LR}_REASOING_ALPHA_${REASONING_GENERATION_ALPHA}_wiki_without_shuffling.log
+          --epoch $EPOCHS > ${LOG_DIR}/ALL_${N_SAMPLE}_SEED_${SEED}_LR_${LR}_REASOING_ALPHA_${REASONING_GENERATION_ALPHA}_wiki_without_shuffling.log 2>&1
     done
 done
 
@@ -92,7 +92,7 @@ do
           --seed $SEED \
           --n_sample $N_SAMPLE \
           --lr $LR \
-          --epoch $EPOCHS > ${LOG_DIR}/ALL_${N_SAMPLE}_SEED_${SEED}_LR_${LR}_REASOING_ALPHA_${REASONING_GENERATION_ALPHA}_new_topic_chagpt.log
+          --epoch $EPOCHS > ${LOG_DIR}/ALL_${N_SAMPLE}_SEED_${SEED}_LR_${LR}_REASOING_ALPHA_${REASONING_GENERATION_ALPHA}_new_topic_chagpt.log 2>&1
     done
 done
 END
